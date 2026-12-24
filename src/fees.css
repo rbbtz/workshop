@@ -50,7 +50,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
-  align-items: end;
+  align-items: start;
   margin: 40px 0 60px;
 }
 figure {
