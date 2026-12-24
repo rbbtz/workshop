@@ -1,0 +1,121 @@
+/* The cloth takes half the screen and the desk is one deep green. */
+:root {
+  --ground: #0a2f29;
+  --ink: #ffd9b8;
+  --font: "Epilogue Variable";
+  --knob: 0;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.cloth {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.cloth canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.desk {
+  padding: 24px clamp(18px, 3.4vw, 56px) 50px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+h1 {
+  font-size: clamp(34px, 4.1vw, 66px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+h2 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.lede {
+  font-size: 21px;
+}
+.yarn {
+  display: inline-flex;
+  margin-right: 9px;
+  vertical-align: -3px;
+}
+.yarn u {
+  width: 9px;
+  height: 18px;
+}
+.stripe {
+  display: flex;
+  flex-wrap: wrap;
+}
+.stripe legend {
+  font-weight: 700;
+  padding: 0 0 6px;
+}
+.stripe button {
+  width: 26px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+}
+.stripe .step {
+  width: 44px;
+  font-size: 26px;
+  line-height: 1;
+}
+.stripe button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.draft {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.squares,
+.down {
+  display: grid;
+  gap: 2px;
+}
+.squares button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: #1d4a42;
+}
+.squares button[aria-pressed="true"] {
+  background: var(--ink);
+}
+.squares button:hover {
+  outline: 2px solid var(--ink);
+}
+.down i {
+  aspect-ratio: 1;
+}
+dl {
+  border-top: 6px solid var(--ink);
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ink);
+}
+dd {
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cloth {
+    position: static;
+    height: 46vh;
+  }
+}

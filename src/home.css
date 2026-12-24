@@ -1,0 +1,119 @@
+/* Four squares, four tools, one shape in each. */
+@import "@fontsource-variable/archivo/wdth.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font:
+    400 20px / 1.35 "Archivo Variable",
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+header {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px 40px;
+  align-items: end;
+  padding: 24px clamp(18px, 3.6vw, 60px) 34px;
+}
+h1 {
+  font-size: clamp(56px, 12.4vw, 220px);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+}
+nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+nav a {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(380px, 44vw, 720px);
+  padding: 26px clamp(18px, 3.6vw, 60px);
+  color: var(--ink);
+  background: var(--ground);
+  text-decoration: none;
+  isolation: isolate;
+}
+nav h2 {
+  font-size: clamp(38px, 5vw, 88px);
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+nav p {
+  font-size: 21px;
+  margin-top: 12px;
+  max-width: 25ch;
+}
+nav a:is(:hover, :focus-visible) h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+}
+nav a:focus-visible {
+  outline: 6px solid #111;
+  outline-offset: -6px;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -6%;
+  bottom: -14%;
+  width: 62%;
+  aspect-ratio: 1;
+}
+.loom {
+  --ground: #0a2f29;
+  --ink: #ffd9b8;
+}
+.loom::after {
+  background: conic-gradient(#c8321f 25%, #ffd9b8 0 50%, #c8321f 0 75%, #e9a21b 0) 0 0 / 25% 25%;
+}
+.poster {
+  --ground: #ffcf00;
+  --ink: #111;
+}
+.poster::after {
+  background: linear-gradient(#e3202b 0 34%, #0000 34% 44%, #1746d1 44% 62%, #0000 62% 72%, #111 72%);
+  rotate: -24deg;
+}
+.fees {
+  --ground: #c8f04b;
+  --ink: #10130a;
+}
+.fees::after {
+  border-radius: 50%;
+  background: conic-gradient(#e5261f 0 21%, #10130a 21%);
+}
+.clinic {
+  --ground: #ffa28f;
+  --ink: #101d42;
+}
+.clinic::after {
+  background: radial-gradient(circle, #101d42 45%, #0000 46%) 0 0 / 33.34% 33.34%;
+}
+footer {
+  padding: 26px clamp(18px, 3.6vw, 60px) 40px;
+  font-size: 17px;
+}
+footer a {
+  color: inherit;
+}
+@media (max-width: 760px) {
+  header,
+  nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
